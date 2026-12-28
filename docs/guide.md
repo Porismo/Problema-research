@@ -119,7 +119,8 @@ Use rustup and the full [Lean 4.37.1 distribution](https://github.com/leanprover
 on Linux or macOS. With elan installed, `lake build` selects the pinned version.
 Cargo selects Rust 1.100.0 from [rust-toolchain.toml](../rust-toolchain.toml).
 Build and run from a clean, trusted checkout. The binary and library use the
-built Lean modules and Nanoda policy in that checkout. Rebuild after moving it.
+built Lean modules and Nanoda policy in that checkout. After moving it, run
+`cargo clean -p problema` and build again, because Cargo does not notice the move.
 
 ```sh
 lake build
