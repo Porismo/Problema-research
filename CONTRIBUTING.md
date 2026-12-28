@@ -49,7 +49,7 @@ assumption and Nanoda rejects. The [limit proofs](Problema/Limits.lean) establis
 why a general engine must be allowed to leave a question unresolved.
 
 CI also runs [Kani](https://model-checking.github.io/kani/install-guide.html)
-on [ten Rust rules](src/limits.rs). It checks the product and batch limits
+on [fourteen Rust rules](src/limits.rs). It checks the product and batch limits
 over machine-sized integers and objective direction over signed 8-bit
 coefficients and endpoints. It also checks branch selection over optional
 signed 16-bit costs and distinct, in-bounds indices for relation cells on
@@ -62,6 +62,15 @@ The capacity harness verifies that each of the 256 possible eight-unit
 rows is accepted exactly when the selected positions form an initial segment.
 The ranking harness checks that one repair is overflow-safe and gives
 the least offset forcing strict descent under the search limits.
+The matching harness takes a batch of 2 × 4 × 4 positions. It checks that two
+of them are paired exactly when they agree on both held axes and increase
+along the varied one.
+The history harness checks that an accepted repetition is not empty and stays
+within the state limit. The inverse harness checks, for odd multipliers from
+three to nine, that the residue of an endpoint depends only on the parameter
+modulo the chosen factor. The parity harness checks that the low bits of a
+link are accepted exactly when they agree with 3 modulo the power of two that
+its steps need.
 These checks cover those functions only.
 CI reuses an earlier verdict while the rules and the pinned verifier are unchanged.
 Kani is optional for local use of the engine.

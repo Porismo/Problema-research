@@ -34,7 +34,7 @@ export PATH="$PWD/target/debug:$PATH"
 problema collatz examples/collatz/start.json
 ```
 
-Run it from this checkout. The binary uses the Lean modules built in it, so rebuild if you move it.
+Run it from this checkout. The binary uses the Lean modules built in it. If you move the checkout, run `cargo clean -p problema` and build again.
 
 ## Use the theorems in Lean
 
