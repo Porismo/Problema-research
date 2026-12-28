@@ -1,5 +1,7 @@
 # Mathematical coverage standard · Edition 23
 
+> A snapshot of Problema at `a56b421`. [The current version is in Problema](https://github.com/Porismo/Problema/blob/main/standard/README.md).
+
 [Current register](../docs/coverage.md) · [Catalog](catalog.json) · [Scopes](scopes.json) · [Workload](benchmarks.json) · [Results](results.json)
 
 **Can the engine generate, solve and certify a class of problems?** This is a

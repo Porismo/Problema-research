@@ -1,17 +1,17 @@
-# Contributing to Problema
+# Contributing to Problema research
 
-A small example of the behavior you want to change is the best place to start, whether it is a wrong answer, a question the engine declines or a family it does not cover.
+A small example of the behavior you want to change is the best place to start. This repository holds the Collatz research. Changes to the engine, the problem families or the coverage standard belong in [Problema](https://github.com/Porismo/Problema/blob/main/CONTRIBUTING.md).
 
 [README](README.md) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md)
 
 ## Report a problem
 
-[Open an issue](https://github.com/Porismo/Problema/issues/new) with a minimal input, the command and its output. Report security issues [privately](https://mikkokotila.com/contact/).
+[Open an issue](https://github.com/Porismo/Problema-research/issues/new) with a minimal input, the command and its output. Report security issues [privately](https://mikkokotila.com/contact/).
 
 ## Propose a change
 
 1. Follow the [installation instructions](README.md#install) and create a branch from the latest `main`.
-2. Keep the change focused on one result. Include a regression test. For a new mathematical family, follow the [coverage standard](standard/README.md#adding-a-family). If the set of supported inputs changes, update the examples and the [coverage register](standard/README.md#updating-the-register).
+2. Keep the change focused on one result. Include a regression test. If the set of supported inputs changes, update the examples.
 3. Run the [checks](#checks) and note which ones you ran.
 4. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) title. Say what changed and how you checked it. Add a line to the [changelog](CHANGELOG.md) if a reader would notice the change.
 

@@ -1,113 +1,62 @@
-# Problema
+# Problema research
 
-Problema turns one specification into a family of mathematical questions whose answers and refutations are checked by Lean and Nanoda, for mathematicians and developers who need to know that a list of solutions is complete.
+The Collatz research made with [Problema](https://github.com/Porismo/Problema) up to commit [`a56b421`](https://github.com/Porismo/Problema/commit/a56b421549b10be60602967bdcd5591305f0f20d), kept apart from the engine.
 
-## Why Problema?
+This repository is a full copy of Problema at that commit, with its history. Every command, example and proof of the research still runs here. Problema goes on without it and keeps the question contract, the problem families and the general methods.
 
-A solver can find a root of $x^2 = 9$. If you ask for **every** root, you also need evidence that none is missing. If you ask for **the unique** root, the question itself makes a false promise. Problema is for people who publish, grade or generate mathematical questions and have to stand behind both the question and the answer.
+**What it does not show.** Nothing here proves the Collatz conjecture. The certificates are about descent, shared histories and classes of starting numbers. The guide says beside each result what stays open.
 
-A computer algebra system returns an answer and asks you to trust it. Problema proves three things separately: that the formal question says what the wording says (Lean reads the JSON and the English text itself), that the givens can hold, and that the answer is right. It repeats those proofs over a grid of inputs, or once for every integer value of a parameter.
+## What is only here
 
-**What it leaves out.** Problema does not read free-form prose or solve arbitrary Lean goals. It targets [66 families of problems](docs/coverage.md). The register states which part of a family is proved for every input and [which pieces are missing](docs/coverage.md#targets-and-proofs). A failed search leaves the question open.
+| Run | What it does |
+| --- | --- |
+| `problema collatz examples/collatz/start.json` | [Certify which classes descend](docs/guide.md#collatz-descent), turn the rest into new requests, or bound the exceptions |
+| `problema dependencies examples/dependencies/binary.json` | [Reduce whole progressions to smaller starts](docs/guide.md#discovering-dependencies) |
+| `problema history examples/history/tower.json` | [Design histories](docs/guide.md#design-a-history) and [pairs of histories](docs/guide.md#design-two-histories-together) with exact step budgets |
+| `problema orbits examples/orbits/late.json` | [Build families with a late first descent](docs/guide.md#construct-a-family-with-a-late-first-descent) and [find the patterns that can repeat forever](docs/guide.md#which-patterns-can-repeat-forever) |
+| `problema relate examples/relate/transfer.json` | [Give one history two first descent times](docs/guide.md#design-a-common-history-with-two-first-descent-times) |
+| `problema compress examples/compression/collatz.json` | [Count the classes that survive to a given depth](docs/guide.md#counting-collatz-continuations) |
 
-## Demonstration
+`orbits`, `relate` and `compress` are also in Problema, where they take only the general requests.
 
-[This problem](examples/roots.json) asks for every integer root of $x^2 = 9$. [This submission](examples/missing.json) lists only 3.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/demonstration-night.svg">
-  <img src="docs/figures/demonstration-paper.svg" width="480" alt="The parabola y = x² meets the line y = 9 above x = −3 and x = 3.">
-</picture>
-
-```console
-$ problema verify examples/roots.json examples/missing.json
-VERIFIED fidelity / VERIFIED coverage inhabited / VERIFIED coherence / REFUTED validity
-```
-
-The question is sound and the answer is incomplete. Exit code `2` means the refutation itself was proved, with −3 as the counterexample.
-
-## Status
-
-- **Version.** 0.1.0, pre-release.
-- **Maturity.** Actively developed. The [coverage register](docs/coverage.md) states what is proved and where the limits are.
-- **Outside test.** Of 1,420 questions from DeepMind's Mathematics Dataset, Problema [can state 85% and certifies 83%](standard/outside/README.md), a quarter of those by joining several certificates in a last step that is not proved. No certified answer differs from the published one.
-- **Platforms.** Linux and macOS, with Rust 1.100.0 and Lean 4.37.1. [CI](https://github.com/Porismo/Problema/actions/workflows/check.yml) runs on Ubuntu 24.04.
-- **Maintainer.** [Mikko Kotila](https://github.com/mikkokotila), as part of [Porismo](https://github.com/Porismo).
-- **Changes.** See the [changelog](CHANGELOG.md).
+In Lean, 19 modules of [`Problema`](Problema) are only here: `Block`, `Collatz`, `Completion`, `Delayed`, `Dependency`, `Exclusion`, `Filters`, `Fork`, `Generalize`, `History`, `Links`, `Packed`, `Pages`, `PowerWindow`, `Precision`, `Prefix`, `Profile`, `Transport` and `Window`. `Orbit`, [`examples/Hardness.lean`](examples/Hardness.lean) and [`examples/Progress.lean`](examples/Progress.lean) say more here than in Problema.
 
 ## Install
 
 You need Git, a C linker, [rustup](https://rustup.rs/) and [elan](https://github.com/leanprover/elan#installation). The checkout pins both toolchains.
 
 ```sh
-git clone https://github.com/Porismo/Problema.git
-cd Problema
+git clone https://github.com/Porismo/Problema-research.git
+cd Problema-research
 lake build
 cargo build --locked
 export PATH="$PWD/target/debug:$PATH"
+problema collatz examples/collatz/start.json
 ```
 
-Run Problema from this checkout. The binary uses the Lean modules built in it, so rebuild if you move it.
+Run it from this checkout. The binary uses the Lean modules built in it, so rebuild if you move it.
 
-## Quickstart
+## Use the theorems in Lean
 
-Generate a certificate for both roots, then check it against the original problem.
+Add this to the `lakefile.toml` of a project on [the same Lean version](lean-toolchain).
 
-```sh
-problema generate examples/roots.json > roots-proof.json
-problema verify examples/roots.json roots-proof.json
+```toml
+[[require]]
+name = "problema"
+git = "https://github.com/Porismo/Problema-research"
+rev = "main"
 ```
 
-Both commands report the same result, and the `answer` field in `roots-proof.json` is `["set", -3, 3]`.
+`lake update` then pins the commit, and `import Problema.Collatz` or any other module works. Require this repository or Problema, not both, because each defines the `Problema` modules.
 
-```text
-VERIFIED fidelity / VERIFIED coverage inhabited / VERIFIED coherence + validity
-```
+## What is a snapshot
 
-## Usage
-
-Change `ask` in a problem file to request `one`, `unique`, `all`, `count`, `min`, `max`, `classify` or `prove`.
-
-| To | Run |
-| --- | --- |
-| Read the question before solving it | `problema language examples/roots.json` |
-| Check whether the givens can hold | `problema cover examples/roots.json` |
-| Check every problem in a grid | `problema family examples/split.json` |
-| Prove the family for every integer parameter | `problema family examples/split.json --symbolic` |
-| Find where two questions differ | `problema compare examples/sum.json examples/diagonal.json` |
-
-The guide has [a worked example for each of 74 tasks](docs/guide.md#find-a-task), from finite sums to differential equations.
-
-**Full documentation:** [Guide](docs/guide.md) · [Reference](docs/reference.md) · [All pages](docs/README.md)
+The [coverage register](docs/coverage.md), the [coverage standard](standard/README.md) and the [outside test](standard/outside/README.md) describe Problema at `a56b421`. [CI](https://github.com/Porismo/Problema-research/actions/workflows/check.yml) still replays the register against this copy. [Problema has the current ones](https://github.com/Porismo/Problema/blob/main/docs/coverage.md). Later changes to the engine do not reach this copy by themselves.
 
 ## Help
 
-- **Questions.** Ask in [GitHub Issues](https://github.com/Porismo/Problema/issues).
-- **Bugs.** [Open an issue](https://github.com/Porismo/Problema/issues/new) with a minimal input, the command and its output.
-- **Security.** [Write to the maintainer privately](https://mikkokotila.com/contact/). Keep sensitive details out of public issues.
-
-## Contributing
-
-Contributions are welcome. Small examples of a wrong or missing result are the most useful start. The [contribution guide](CONTRIBUTING.md) covers the checks to run before you open a pull request.
+Open an [issue here](https://github.com/Porismo/Problema-research/issues) about the research, and [one in Problema](https://github.com/Porismo/Problema/issues) about the engine or the problem families. The [contribution guide](CONTRIBUTING.md) lists the checks to run. [All documentation](docs/README.md) is that of Problema at `a56b421`.
 
 ## License
 
-[MIT License](LICENSE) © 2026 Mikko Kotila.
-
-## Citation
-
-If you use Problema in your research, please cite it. Both forms mirror [CITATION.cff](CITATION.cff), which also feeds **Cite this repository** on GitHub. There is no DOI yet.
-
-Kotila, M. (2026). Problema (Version 0.1.0) [Computer software]. https://github.com/Porismo/Problema
-
-```bibtex
-@software{Kotila_Problema_2026,
-  author = {Kotila, Mikko},
-  license = {MIT},
-  month = dec,
-  title = {{Problema}},
-  url = {https://github.com/Porismo/Problema},
-  version = {0.1.0},
-  year = {2026}
-}
-```
+[MIT](LICENSE), as for Problema.

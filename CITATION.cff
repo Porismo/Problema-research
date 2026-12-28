@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use Problema in your research, please cite it."
+message: "If you use these results, please cite Problema."
 type: software
 title: Problema
 authors:
   - family-names: Kotila
     given-names: Mikko
 version: "0.1.0"
+commit: "a56b421549b10be60602967bdcd5591305f0f20d"
 date-released: 2026-12-19
 license: MIT
 repository-code: "https://github.com/Porismo/Problema"

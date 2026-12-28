@@ -6,6 +6,12 @@ What changed, newest first. Dates are those of the merge.
 
 ## Unreleased
 
+### 2026-12-28
+
+- This repository starts as a full copy of [Problema at `a56b421`](https://github.com/Porismo/Problema/commit/a56b421549b10be60602967bdcd5591305f0f20d),
+  to hold the Collatz research. Problema goes on without it. The entries below
+  are Problema's.
+
 ### 2026-12-25
 
 - Lean now reads the wording itself. Every certificate that checks fidelity

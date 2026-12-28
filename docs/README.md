@@ -1,6 +1,6 @@
 # Problema documentation
 
-Everything about Problema beyond the [README](../README.md), one page per purpose.
+The documentation of [Problema](https://github.com/Porismo/Problema) at `a56b421`, with the Collatz research that Problema no longer has.
 
 [README](../README.md) · [Documentation](README.md) · [Guide](guide.md) · [Reference](reference.md)
 
@@ -14,6 +14,8 @@ Everything about Problema beyond the [README](../README.md), one page per purpos
 - [Specification](specification.md): the mathematics of questions, promises and certificates, with proofs.
 
 ## Results
+
+These describe Problema at `a56b421`. [Problema has the current ones](https://github.com/Porismo/Problema/blob/main/docs/README.md#results).
 
 - [Coverage](coverage.md): how much of each of the 66 families is proved for every input, and what is missing.
 - [Coverage standard](../standard/README.md): how the workload is defined and extended.
