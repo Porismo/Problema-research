@@ -1,0 +1,6 @@
+{
+  "parameters": {"n": [10, 30, 50]},
+  "domains": {"p": {"range": [2, "$n"]}},
+  "where": ["not", ["exists", {"d": {"range": [2, ["sub", ["var", "p"], 1]]}}, ["eq", ["mod", ["var", "p"], ["var", "d"]], 0]]],
+  "questions": [{"ask": "all"}, {"ask": "count"}, {"ask": "max", "cost": ["var", "p"]}]
+}

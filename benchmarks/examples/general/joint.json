@@ -1,0 +1,8 @@
+{
+  "domains": {
+    "g": {"from": ["divisors", ["gcd", 84, 126]]},
+    "n": [["count", {"d": {"range": [1, ["var", "g"]]}}, ["eq", ["mod", ["var", "g"], ["var", "d"]], 0]]]
+  },
+  "where": true,
+  "ask": "unique"
+}

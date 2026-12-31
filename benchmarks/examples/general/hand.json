@@ -1,0 +1,17 @@
+{
+  "domains": {
+    "chance": [["div",
+      ["answer", {
+        "sets": {"universes": {"cards": ["ace1", "ace2", "king1", "king2", "king3"]}, "variables": [["hand", "cards"]]},
+        "where": ["and", ["exactly", ["var", "hand"], 2], ["exactly", ["intersection", ["var", "hand"], ["set", "cards", "ace1", "ace2"]], 1]],
+        "ask": "count"
+      }],
+      ["answer", {
+        "sets": {"universes": {"cards": ["ace1", "ace2", "king1", "king2", "king3"]}, "variables": [["hand", "cards"]]},
+        "where": ["exactly", ["var", "hand"], 2],
+        "ask": "count"
+      }]]]
+  },
+  "where": true,
+  "ask": "unique"
+}

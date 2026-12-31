@@ -1,0 +1,9 @@
+{
+  "domains": {
+    "n": {"range": [0, 45]},
+    "v": [["add", ["pow", ["var", "n"], 2], ["var", "n"], 41]]
+  },
+  "where": true,
+  "ask": "prove",
+  "claim": ["not", ["exists", {"d": {"range": [2, 50]}}, ["and", ["lt", ["var", "d"], ["var", "v"]], ["eq", ["mod", ["var", "v"], ["var", "d"]], 0]]]]
+}

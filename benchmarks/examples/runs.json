@@ -1,0 +1,16 @@
+{
+  "parameters": {"n": [3,5,6]},
+  "where": ["runs",
+    ["steps",
+      ["step",0,1,4,9],
+      ["step",1,0,"$n",0],
+      ["step",0,0,1,0]
+    ],
+    ["endless",1,8],["least",1]
+  ],
+  "questions": [
+    {"ask":"one"}, {"ask":"unique"}, {"ask":"all"}, {"ask":"count"},
+    {"ask":"min"}, {"ask":"max"}, {"ask":"classify"},
+    {"ask":"prove-le","bound":8}
+  ]
+}

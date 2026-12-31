@@ -1,0 +1,10 @@
+{
+  "domains": {
+    "a": [-1, 0, 1, 2, 4, 9],
+    "b": [-1, 0, 1, 2, 4, 9],
+    "m": [["count", {"x": "integer"}, ["eq", ["mul", ["var", "x"], ["var", "x"]], ["var", "a"]]]],
+    "n": [["count", {"x": "integer"}, ["eq", ["mul", ["var", "x"], ["var", "x"]], ["var", "b"]]]]
+  },
+  "where": ["and", ["lt", ["var", "a"], ["var", "b"]], ["lt", ["var", "m"], ["var", "n"]]],
+  "ask": "all"
+}

@@ -1,0 +1,8 @@
+{
+  "domains": {"n": {"range": [0, 40]}},
+  "where": true,
+  "ask": "prove",
+  "claim": ["eq",
+    ["sum", {"k": {"range": [1, ["var", "n"]]}}, true, ["sub", ["mul", 2, ["var", "k"]], 1]],
+    ["pow", ["var", "n"], 2]]
+}

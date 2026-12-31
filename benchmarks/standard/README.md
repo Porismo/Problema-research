@@ -1,0 +1,357 @@
+# Mathematical coverage standard · Edition 24
+
+[Current register](../docs/coverage.md) · [Catalog](catalog.json) · [Scopes](scopes.json) · [Workload](benchmarks.json) · [Results](results.json)
+
+**Can the engine generate, solve and certify a class of problems?** This is a
+different question from [instance coverage](../docs/specification.md), which asks
+whether a particular problem has a feasible assignment.
+
+The catalog is Problema's target list. Edition 1 takes the four initial
+classes and the eighteen proposed extensions and divides them into 66 families.
+Each family has one permanent identifier and one primary area. The partition
+is a project decision. It makes no claim to count all of mathematics or to
+weight families by difficulty or use.
+
+Edition 2 preserves the catalog and all 156 original checks. It adds 36
+checks for propositional logic covering the eight roles, skipped variables,
+a 100-bit count, chained definitions and a two-choice finite encoding.
+The [edition tests](../src/standard/tests.rs) pin both workloads.
+
+Edition 3 retains those 192 checks and adds 41 for finite sets and
+relations. They cover all eight roles, empty axes, cardinality, an
+assignment of 40 vertices to three colors, shared witnesses in relational
+composition and two chained definitions. Graph coloring keeps its own
+qualification requirements.
+
+Edition 4 preserves all 233 earlier checks, including the original
+triangle probe. It adds 51 checks for proper graph coloring. The core
+varies a color quota across empty, unique and multiple solutions.
+Other cases cover empty axes, loops, an isolated vertex, a 30-cycle
+using every color, variable edges and two derived tables.
+
+Edition 5 retains the 284 earlier checks and adds 61 for permutations
+and multiset arrangements. Cases include repeated symbols, fixed points,
+inconsistent counts, an empty permutation, 64 positions, a coloring
+constraint and chained definitions. The eight-symbol probe measures
+the diagram limit separately from the required seven-symbol count.
+
+Edition 6 retains all 345 earlier checks and adds 58 for graph paths,
+connectivity and trees. Cases include indirect reachability, loops, an
+empty graph, simple paths, labeled trees by degree, acyclic graphs,
+an ordered network with 28 possible edges and two derived relations.
+The five-vertex acyclicity probe measures a diagram limit.
+
+Edition 7 preserves all 403 earlier checks and adds 54 for flows,
+cuts and matchings. The workload covers integer capacities, reverse
+arcs, loops, parallel links, a bottleneck with matching primal and dual
+values, partial assignments and derived cut boundaries. The seven-by-seven
+matching probe tests the search limit.
+
+The eight-symbol, five-vertex and seven-by-seven probes all exceed the
+original diagram budget. They now require certified answers in the
+[regression tests](../src/standard/tests.rs). The workloads are unchanged.
+
+Edition 8 preserves all 457 earlier checks and adds 87 for general
+integer quadratics. They include changes of degree, constant equations,
+partial divisibility, translated factors and roots separated by $10^{30}$.
+
+Edition 9 keeps all 544 earlier checks and adds 101 for exact powers.
+The cases cover negative, zero and positive exponents, neighboring targets,
+exponents of magnitude $10^{30}$ and a shared parameter for the exponent,
+target and bound.
+
+Edition 10 retains all 645 earlier checks and adds 78 for integer unions.
+The five suites cover removal of a singleton, overlapping and touching
+intervals, two infinite tails, a gap in a translated reflection and exact
+counting across $2\times10^{30}$ remaining integers.
+
+Edition 11 preserves all 723 earlier checks and adds 77 for exact rational
+values. The five suites cover signed denominators, equivalent expressions,
+zero divisors, partial bounds, guarded values, nested extrema and two
+fractions separated by $1/(n(n-1))$ at $n=10^{30}$.
+
+Edition 12 retains all 800 previous checks and adds 91 for ratios,
+proportions and rates. The six suites cover alternative rates, recovery
+of an unknown denominator, zero divisors, intersecting identities,
+restoring an excluded value and a solution with a 60-digit denominator.
+
+Edition 13 preserves the previous 891 results and adds 78 checks for
+finite probability spaces. Six suites cover conditional probabilities,
+null events, partial weights, Boolean event operations, independence
+before and after conditioning, and weights of $10^{30}$ and $10^{30}+1$.
+
+Edition 14 preserves all 969 earlier results and adds 85 checks for
+population moments. The six suites cover expectation, variance, covariance,
+partial observations, zero and invalid weights, rational scaling,
+a dependent pair with zero covariance and unit differences at $10^{30}$.
+
+Edition 15 preserves all 1,054 earlier results and adds 90 checks for
+weighted affine regression. Seven suites cover unique and nonunique fits,
+identifiable predictions, signed residuals, partial observations, scaled
+losses, constant responses and adjacent predictors near both signs of $10^{30}$.
+
+Edition 16 preserves all 1,144 previous results and adds 69 checks for
+estimators and sampling distributions. Six suites cover reachable means,
+ties, undefined observations, normalization, risk, shifted maxima and an
+exact point probability over $2^{32}$ ordered binary samples.
+
+Edition 17 preserves all 1,213 earlier checks and adds 620 across ten
+families. Each new family has six suites, a symbolic template with all
+eight questions and separate completeness and composition theorems.
+The table below gives the precise mathematical scope of each result.
+
+Edition 18 preserves all 1,833 earlier checks and adds 585 across ten
+families. Each has a symbolic template covering all eight questions,
+separate completeness and composition proofs, and concrete tests of
+boundaries, composition and scale.
+
+Edition 19 preserves all 2,418 earlier checks and adds 623 across ten
+families. Each has a symbolic template covering all eight questions,
+separate completeness and composition proofs, and concrete tests of
+boundaries, composition and scale.
+
+Edition 20 preserves all 3,041 earlier checks and adds 607 across ten
+families. Each has a symbolic template covering all eight questions,
+separate completeness and composition proofs, and concrete tests of
+boundaries, composition and scale.
+
+Edition 21 preserves all 3,648 earlier checks and adds 421 across seven
+families. Each has a symbolic template covering all eight questions,
+separate completeness and composition proofs, and concrete tests of
+boundaries, composition and scale.
+
+Edition 22 preserves all 4,069 earlier checks and adds 98 for systems of
+differential equations. It widens `ode` and `pde` and adds no family. One
+proof about polynomial systems of any order now supports both, beside their
+earlier proofs. The new suites cover nonlinear and coupled equations, several
+space variables, solutions with no value away from the start, and undefined
+initial times. They include the Lorenz, pendulum, heat, wave and
+Korteweg–de Vries equations.
+
+Edition 23 preserves all 4,167 earlier checks and adds 429 across five
+families. It adds no family. Linear systems gain `fieldsolve`, over every
+finite field and number field, and polynomial identities gain `ringpoly`,
+over the integers, the integers modulo $n$, those fields and towers of monic
+extensions. Matrices gain determinants and inverses of every order,
+proportions several unknowns and regression several predictors. The
+register now lists four gaps that earlier editions missed: matrix entries
+outside the rationals, proportions with unknowns on both sides, fits without
+an intercept or by other criteria, and primality tests and prime
+factorizations.
+
+Edition 24 preserves all 4,596 earlier checks and adds 164 for two new
+families, so the catalog now has 68. Walks in a graph have rational costs:
+the suites count them, find extreme costs and the first walk with each,
+and follow route number $10^{19}$ of $2^{64}$. Processes with a reserve ask
+whether a run can go on forever, and from which reserve. The suites include
+steps that take before they give, a circuit that needs more or less depending
+on its start, and amounts of up to thirty digits.
+
+## Units and denominators
+
+- **Reach.** Count each family of the catalog once, as proved for its whole
+  target, for a part of it or not at all. Report all three numbers together.
+  Unassessed families stay in the denominator.
+- **Expressiveness and generation.** A form is the public domain declaration
+  and constraint tree with integer literals erased. Names, labels and
+  operator structure remain. Count a form as generated when the output
+  matches the independently instantiated public problem. All requests for
+  roots of $x^2=n$ exercise one form. This is a structural measure. Equivalent
+  rewrites can have different forms.
+- **Operational results.** One cell is a benchmark, one parameter value and
+  one question. Every planned cell stays in the denominator at every stage,
+  including limits and failures. The numerator counts cells that reached
+  the stage. Results are reported by family and question. There is no
+  extrapolation to unsampled inputs.
+- **Scale and composition.** Report explicit size, boundary and composition
+  cases beside ordinary cases. A large number earns one check. A successful
+  composition demonstrates that combination only.
+
+## Cumulative levels
+
+| Level | Minimum evidence |
+|---|---|
+| — Unassessed | No benchmark assigned. This is separate from zero. |
+| 0 Unsupported | Assessed with no matched answer on an inhabited instance. |
+| 1 Demonstrated | At least one such answer has passed both checkers. |
+| 2 Systematic | A core template with at least two distinct parameter values passes every concrete cell and has a checked all-parameter proof for every required question. |
+| 3 Measured | The core includes empty, singleton and multiple-solution cases, a positive inhabited answer per role, and both a true and a false universal claim on inhabited cases. All required boundary, scale and composition checks pass. Only declared probes may be declined. |
+| 4 Complete | A checked theorem covers every input and required question of the independently defined fragment, including the path from input to a resolved result. |
+| 5 Composable | Checked closure and preservation theorems extend level 4 to every permitted composition of the declared transformations. |
+
+The project counts level 3 or higher as **supported within the stated scope**.
+A level 3 result is benchmark evidence. Even passing every concrete test
+and proving every tested template leaves a gap between those templates
+and the entire input language.
+
+## Reach
+
+A level says how strong the evidence is. It doesn't say how much of a target
+the evidence covers. A family can hold level 5 for one type of equation while
+its catalog name promises a whole subject. [scopes.json](scopes.json) keeps
+the two apart. The register prints it, and no other file repeats it.
+
+| Field | Content |
+|---|---|
+| `proved` | The input to each registered completeness theorem, under the name of its file |
+| `claim` | The objectives and universal claims the theorems include |
+| `missing` | Pieces of the target outside every theorem. An empty list claims the whole target |
+| `limit` | Optional. Questions in the target that no procedure can settle, or for which none is known |
+
+Read the gaps from the Lean input type, never from the benchmarks or the name.
+When in doubt, list the piece as missing. A limit never counts as proved.
+The [scope test](../src/standard/tests.rs) requires an entry for every family,
+finds each registered theorem in its file and pins the families that claim
+their whole target.
+
+## Typed proofs
+
+For a declared input set $I$, question set $Q(i)$ and reference meaning $R(i,q)$, level 4
+requires a total procedure and a proof for every $i\in I$ and $q\in Q(i)$
+that it produces a faithful reading, checked feasibility and a
+[resolved outcome](../docs/specification.md#universal-families). Unknown cannot
+satisfy that obligation. Level 5 additionally requires closure of $I$ and
+transport of those judgments for every allowed transformation sequence,
+including multiplicity, objectives and claims where applicable. These
+obligations need precise, potentially restricted fragments. Some broad
+targets may have [inherent limits](../docs/specification.md#5-why-the-verifier-may-return-unknown).
+
+The [assessor](../src/standard/grade.rs) checks two propositions against the named
+[reference and executable solver](../Problema.lean) for each family.
+It requires the expected signatures, including arbitrary types or dimensions,
+before replaying the proofs with Lean and Nanoda. The [results](results.json)
+record the toolchain, theorem names and exact axiom sets. Failed replay stops
+publication. A successful replay can only promote an existing level 3 result.
+
+The register lists [every proved input](../docs/coverage.md#targets-and-proofs)
+with its objective and universal claim.
+
+[Level 5](../Problema/Composition.lean) covers each input followed by any finite
+sequence of changes admitting a left inverse. Examples include reflection,
+coordinate swaps, adding a function of other coordinates and defining a new
+coordinate. The image condition excludes extra rows. Appending another
+sequence preserves the generated specification and the executable solver.
+This permits changing the row type. Arbitrary intersections that remove
+solutions, lossy projections and combinations of unrelated problems are
+outside this preservation claim. Product and filter trees themselves are
+covered by the finite input theorem.
+
+The proof boundary is the text of each question. Lean reads the JSON
+object and its English statement itself and proves that both mean the
+specification that the other proofs are about
+([reading of the texts](../docs/specification.md#reading-of-the-texts)). It
+reads the questions of a template in the same way, for every value of the
+parameters. Outside the boundary remain that the words mean what the [Lean dictionary](../Problema/Meaning.lean)
+says, that a program shows the reader the same characters as the theorem,
+search heuristics, available memory and runtime. The finite theorem allows any finite size. The CLI
+checks the 257-row listing in blocks and certifies the 4,097-element range
+by its length. Explicit search remains bounded. The [Boolean](../docs/guide.md#propositional-logic) and [set](../docs/guide.md#finite-sets-and-relations) interfaces have separate diagram budgets. See the [proof argument](../docs/specification.md#typed-completeness-and-composition)
+and [runnable examples](../examples/Compositions.lean).
+
+### Adding a family
+
+1. Specify the input grammar, membership test, independent meaning and question
+   profile. Include boundary cases and intended transformations up front.
+2. Build the benchmark evidence. Implement a total solver whose decisions
+   carry proofs for the original predicates, including negative outcomes.
+3. Prove agreement with the reference. For this question profile,
+   `Standard.certify` supplies the common composition argument. Any additional
+   transformations need their own closure and preservation laws.
+4. For a finite rational family, add the matching translation in
+   [registered.rs](../src/manifest/rational/registered.rs). The
+   [family registry](../src/fragments.rs) binds it by module name at build
+   time. Each expression must vanish exactly on its branch of the image.
+   Return no branches for an empty image. Use only the family input, never
+   a proposed answer. The registry test checks the example, and the
+   [manifest test](../tests/manifest.rs) checks every published question.
+   CI also has a pinned [Nietslov](../docs/guide.md#manifest)
+   read and solve the declarations, then compares the answers.
+5. Let Lean read the wording. Add the family's opening line to
+   [Openings.lean](../Problema/Openings.lean), write its decoder in a
+   `Problema/Reading*.lean` file, give it a `Topic` in
+   [Meaning.lean](../Problema/Meaning.lean), and list it in `dictionary` and
+   `Topic.words`, in the order of the family registry. Until then its entry in
+   the registry needs `stated: false`. Its certificates have no `stated` and
+   say `UNPROVED wording`, and the register counts them as unverified.
+6. Register the actual theorem signatures, test the executable behavior,
+   record the [reach](#reach) and regenerate the table. Preserve the earlier benchmarks and review changes
+   to the denominator separately.
+
+## Evidence and failure rules
+
+[Benchmarks](benchmarks.json) declare the mathematical input, parameter values,
+questions, expected cardinality and which promises should be refuted. These
+expectations are specified separately from the solver. A design recipe also
+has an independently written target. The runner compares expanded questions
+against direct substitution into that target or the plain template.
+
+Each edition uses one integer parameter per template. Core templates exercise
+`one`, `unique`, `all`, `count`, `min`, `max`, `classify` and `prove`.
+For single integers the last role is restricted to upper bounds. New kinds
+of mathematics can introduce their own question profiles in a new edition.
+Define the profile before measuring the implementation.
+
+1. **Generated** requires an exact match to the public input, including types.
+2. **Proposed** requires an answer or a proposed refutation.
+3. **Certified** requires full [verification](../src/verify.rs) in Lean and
+   Nanoda. Positive results require fidelity, coverage, coherence, validity
+   and joint release. Refutations require fidelity, coverage and a checked
+   negation of the promise.
+4. **Matched** additionally requires the expected feasibility and polarity.
+   The runner compares exact counts, classifications and finite listing
+   lengths where applicable. Witnesses and tied optima are checked against
+   the original contract, so an arbitrary preferred answer cannot disqualify them.
+
+Core and reverse-generation templates also run the [symbolic verifier](../src/family.rs).
+All questions require the fidelity, coverage, resolution, verification and
+joint coverage theorems. Reverse generation additionally requires the
+`designed` theorem. These universal checks have their own denominator.
+
+The `reformulation` totals count matched cells whose actual certificate uses
+the `reformulate` or `arithmetic` rule and replays the additional `counted`
+theorem. Blocked listings use the usual equality proof and earn no reformulation credit. The
+`cross_family` subset uses the positions map from arrangements to subsets.
+A product contributes once per question, regardless of the number of factors.
+These measurements do not affect maturity grades. Compare elapsed times
+and proof sizes separately with [reformulate](../examples/reformulation/README.md).
+
+The JSON rows follow the order of `n` and the columns follow `roles`.
+`answer` and `refuted` are matches. `input` and `search` indicate a declined
+input or proposal. All 4,069 cells of the first 408 suites (editions 1–21)
+must remain matched, including probes. Only later `probe` cases can decline.
+`wrong-input`, `mismatch`, `timeout` and `unverified` fail the run at any tier.
+A stage prefix identifies earlier failures. A failed verification batch
+credits no certificates. Failed runs cannot refresh the register.
+
+The [public resource limits](../docs/guide.md#finite-domains) apply, including
+4,096 explicit finite assignments per batch and 64 KiB per certificate.
+The repository workload can span many inputs. Its decoder checks the whole
+collection for duplicate keys and enforces 64 KiB per compact suite. Verification
+prepares batches of at most 32 concrete rows. One replay can share the library
+lemmas between three full batches. If it fails, each batch is replayed alone.
+The existing 90-second limit applies to every replay subprocess. Two to four
+workers, depending on the machine, share the queue of suites. The order of the
+workload is kept for form assignment and reporting. The CI job has a 30-minute
+budget for the full workload. Timings depend on the machine and are excluded
+from the reproducible snapshots.
+
+## Updating the register
+
+Run from the root of a built checkout.
+
+```sh
+cargo run --locked --features measure -- measure --write
+git diff -- docs/coverage.md standard/results.json
+cargo run --locked --features measure -- measure --check
+```
+
+Every invocation reruns the workload. Use `--json` for live results or no
+arguments for Markdown. CI appends the live table to the job summary and
+checks both tracked files byte for byte. A newly solved probe makes the
+previous snapshot stale. Include the refreshed files in the same PR.
+
+Change the catalog, question requirements, probes or expected results by
+reviewing a new edition. Preserve family identifiers, explain changes in
+scope and update the [edition tests](../src/standard/tests.rs) explicitly.
+A changed denominator starts a new baseline. Never edit earned levels by hand.
+Remove an entry from `missing` only together with the theorem that covers it.
