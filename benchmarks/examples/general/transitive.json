@@ -1,0 +1,7 @@
+{
+  "domains": {"r": {"subset": [["a", "b", "c"], ["a", "b", "c"]]}},
+  "where": ["prove", {"x": ["a", "b", "c"], "y": ["a", "b", "c"], "z": ["a", "b", "c"]},
+    ["and", ["in", ["var", "x"], ["var", "y"], ["var", "r"]], ["in", ["var", "y"], ["var", "z"], ["var", "r"]]],
+    ["in", ["var", "x"], ["var", "z"], ["var", "r"]]],
+  "ask": "count"
+}

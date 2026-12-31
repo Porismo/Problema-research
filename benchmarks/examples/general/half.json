@@ -1,0 +1,5 @@
+{
+  "domains": {"x": "rational"},
+  "where": ["and", ["eq", ["mul", 4, ["var", "x"], ["var", "x"]], 9], ["gt", ["var", "x"], 0]],
+  "ask": "one"
+}

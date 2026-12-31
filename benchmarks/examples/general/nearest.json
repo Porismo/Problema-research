@@ -1,0 +1,6 @@
+{
+  "domains": {"x": {"from": ["polyroots", ["rational", ["values", 6, -5, -17, 6]]]}},
+  "where": true,
+  "ask": "min",
+  "cost": ["abs", ["sub", ["var", "x"], 1]]
+}

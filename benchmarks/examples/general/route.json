@@ -1,0 +1,6 @@
+{
+  "domains": {"route": ["ferry", "north", "south"], "hour": {"range": [6, 9]}},
+  "where": ["implies", ["eq", ["var", "route"], "ferry"], ["ge", ["var", "hour"], 8]],
+  "ask": "min",
+  "cost": ["tuple", ["if", ["eq", ["var", "route"], "south"], 7, 5], ["var", "hour"]]
+}

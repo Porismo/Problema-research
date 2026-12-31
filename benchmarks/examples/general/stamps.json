@@ -1,0 +1,13 @@
+{
+  "domains": {
+    "n": {"range": [0, 20]},
+    "ways": [["answer", {
+      "integers": ["x", "y"],
+      "where": ["and", ["ge", ["var", "x"], 0], ["ge", ["var", "y"], 0], ["eq", ["add", ["mul", 3, ["var", "x"]], ["mul", 5, ["var", "y"]]], "$n"]],
+      "ask": "count"
+    }]]
+  },
+  "where": ["eq", ["var", "ways"], 0],
+  "ask": "max",
+  "cost": ["var", "n"]
+}

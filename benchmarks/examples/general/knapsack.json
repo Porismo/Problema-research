@@ -1,0 +1,10 @@
+{
+  "domains": {"bag": {"subset": [["tent", "stove", "rope", "lamp", "food", "map"]]}},
+  "where": ["le", ["sum", {"thing": {"in": ["var", "bag"]}, "weight": {"range": [1, 5]}},
+    ["table", [["var", "thing"], ["var", "weight"]], [["tent", 5], ["stove", 3], ["rope", 2], ["lamp", 1], ["food", 4], ["map", 1]]],
+    ["var", "weight"]], 10],
+  "ask": "max",
+  "cost": ["sum", {"thing": {"in": ["var", "bag"]}, "worth": {"range": [1, 10]}},
+    ["table", [["var", "thing"], ["var", "worth"]], [["tent", 10], ["stove", 7], ["rope", 3], ["lamp", 4], ["food", 9], ["map", 2]]],
+    ["var", "worth"]]
+}

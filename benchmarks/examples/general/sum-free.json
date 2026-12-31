@@ -1,0 +1,7 @@
+{
+  "domains": {"s": {"subset": [{"range": [1, 10]}]}},
+  "where": ["prove", {"x": {"in": ["var", "s"]}, "y": {"in": ["var", "s"]}}, true,
+    ["not", ["in", ["add", ["var", "x"], ["var", "y"]], ["var", "s"]]]],
+  "ask": "max",
+  "cost": ["size", ["var", "s"]]
+}

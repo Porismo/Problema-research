@@ -1,0 +1,9 @@
+{
+  "domains": {"x": "integer", "y": "integer", "z": "integer"},
+  "where": ["and",
+    ["le", 1, ["var", "x"]],
+    ["le", ["var", "x"], ["var", "y"]],
+    ["le", ["var", "y"], ["var", "z"]],
+    ["eq", ["add", ["div", 1, ["var", "x"]], ["div", 1, ["var", "y"]], ["div", 1, ["var", "z"]]], 1]],
+  "ask": "all"
+}

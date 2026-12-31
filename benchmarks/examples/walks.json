@@ -1,0 +1,15 @@
+{
+  "parameters": {"n": [0,1,4]},
+  "where": ["walks",
+    ["moves",["move",0,1,4],["move",1,0,["div",1,2]],["move",1,1,-1]],
+    ["ends",1],
+    0, "$n",
+    ["count"], ["least"], ["greatest"], ["cheapest"], ["dearest"],
+    ["cost",1], ["step",1,2]
+  ],
+  "questions": [
+    {"ask":"one"}, {"ask":"unique"}, {"ask":"all"}, {"ask":"count"},
+    {"ask":"min"}, {"ask":"max"}, {"ask":"classify"},
+    {"ask":"prove-le","bound":8}
+  ]
+}

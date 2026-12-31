@@ -1,0 +1,9 @@
+{
+  "domains": {
+    "load": {"range": [0, 40]},
+    "reserve": {"from": ["runs", ["steps", ["step", 0, 1, 4, 9], ["step", 1, 0, ["var", "load"], 0]], ["least", 1]]}
+  },
+  "where": true,
+  "ask": "max",
+  "cost": ["var", "load"]
+}
